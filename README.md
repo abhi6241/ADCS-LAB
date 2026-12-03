@@ -104,7 +104,7 @@ parameter values used in the model, recorded here for reference.
 | **Analog Filter Design** | Design method | Butterworth |
 | | Filter type | Low pass |
 | | Filter order | 4 |
-| | Pass band edge frequency (rad/s) | 2π·3 (≈ 18.85) |
+| | Pass band edge frequency (rad/s) | 2π·2 (≈ 12.57) |
 
 > **Signal chain:** Pulse Generator / Sine Wave → Uniform Encoder → Integer to
 > Bit Converter → (channel) → Bit to Integer Converter → Uniform Decoder →
