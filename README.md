@@ -1,6 +1,7 @@
 # ADCS Lab — MATLAB Scripts
 
-Collection of MATLAB simulation scripts for the ADCS (Advanced Digital Communication Systems) lab.
+Collection of MATLAB simulation scripts and a Simulink block-parameter
+reference for the ADCS (Advanced Digital Communication Systems) lab.
 
 > **Note:** All scripts except `AGC_code.m` require the **Communications Toolbox**
 > (`pskmod`, `pskdemod`, `qammod`, `qamdemod`, `awgn`, `de2bi`).
@@ -51,6 +52,63 @@ along with its spectral efficiency.
   - Bandwidth (roll-off α = 0.25) — 12.50 kHz
   - Spectral efficiency — 1.60 bits/sec/Hz
 - **Output:** semilogy plot of BER vs. SNR, and a bar plot of spectral efficiency
+
+---
+
+## 5. PCM — Simulink Model (Block Parameters)
+
+Pulse Code Modulation (PCM) experiment built in Simulink. These are the block
+parameter values used in the model, recorded here for reference.
+
+### Signal source
+
+| Block | Parameter | Value |
+|---|---|---|
+| **Pulse Generator** | Time (time-based) | Use simulation time |
+| | Amplitude | 1 |
+| | Period (sec) | 1/20 (0.05 s → 20 Hz) |
+| | Pulse width (%) | 50 |
+| | Phase delay (sec) | 0 |
+| **Sine Wave** | Time (time-based) | Use simulation time |
+| | Amplitude | 1 |
+| | Bias | 0 |
+| | Frequency (rad/s) | 2π·2 (≈ 12.57) |
+| | Phase (rad) | 0 |
+| | Sample time | 0.0001 |
+| | Initial condition | 0 |
+
+### Encoder / quantizer
+
+| Block | Parameter | Value |
+|---|---|---|
+| **Uniform Encoder** | Peak | 5 |
+| | Bits | 3 |
+| | Output type | Signal integer |
+| **Integer to Bit Converter** | No. of bits per integer (m) | 3 |
+| | Treat input values | Signed |
+| | Output bit order | MSB first |
+| | Output data type | Inherit via internal rule |
+
+### Decoder / reconstruction
+
+| Block | Parameter | Value |
+|---|---|---|
+| **Bit to Integer Converter** | No. of bits per integer (m) | 3 |
+| | Input bit order | MSB first |
+| | After bit packing | Signed |
+| | Output data type | Inherit via internal rule |
+| **Uniform Decoder** | Peak | 5 |
+| | Bits | 3 |
+| | Overflow mode | Saturate |
+| | Output type | Double |
+| **Analog Filter Design** | Design method | Butterworth |
+| | Filter type | Low pass |
+| | Filter order | 4 |
+| | Pass band edge frequency (rad/s) | 2π·3 (≈ 18.85) |
+
+> **Signal chain:** Pulse Generator / Sine Wave → Uniform Encoder → Integer to
+> Bit Converter → (channel) → Bit to Integer Converter → Uniform Decoder →
+> Analog Filter Design (reconstruction low-pass filter).
 
 ---
 
